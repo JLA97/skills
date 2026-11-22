@@ -17,27 +17,28 @@
 | 查询 AI 新闻或技术博客 | [aihot](aihot/SKILL.md)、[Anthropic 周报](anthropic-weekly-blog/skill.md)、[Claude 周报](claude-weekly-blog/SKILL.md)、[OpenAI 周报](openai-weekly-blog/SKILL.md) | AIHOT 查实时资讯；周报分别按各技能的站点、时区与周范围过滤 |
 | 浏览 linux.do 快讯或开源项目 | [linuxdo-newsflash](linuxdo-newsflash/SKILL.md)、[linuxdo-opensource](linuxdo-opensource/SKILL.md) | 前者只读快讯标题；后者筛项目并维护展示账本 |
 | 分析文章、仓库或研究问题 | [web-tech-article-analyzer](web-tech-article-analyzer/SKILL.md)、[github-repo-analyzer](github-repo-analyzer/SKILL.md)、[deep-research](deep-research/SKILL.md)、[reddit-analyzer](reddit-analyzer/SKILL.md) | 分别面向文章、代码仓库、多来源研究和社区筛选 |
-| 看懂概念或技术流程 | [archify](archify/SKILL.md)、[eli5](eli5/SKILL.md) | 前者绘制技术图；后者用大图和少量文字做零基础解释 |
+| 看懂概念、流程或代码 | [archify](archify/SKILL.md)、[eli5](eli5/SKILL.md)、[code-walkthrough](code-walkthrough/SKILL.md) | 用交互图或单页讲解关系，用大图做零基础解释，或沿源码核对执行路径和变更 |
 | 排版文档或处理 PDF | [kami](kami/SKILL.md)、[pdf](pdf/SKILL.md) | 前者负责视觉排版；后者负责 PDF 内容与文件操作 |
 | 澄清任务或保存、恢复进度 | [goal-ready-coach](goal-ready-coach/SKILL.md)、[handoff](handoff/SKILL.md) | 前者通过追问收敛 Goal Contract；后者保存或加载执行上下文 |
 | 压力测试方案或检验对材料的理解 | [grilling](grilling/SKILL.md)、[understanding-grilling](understanding-grilling/SKILL.md) | 前者帮助形成和确认决策，每题给出建议。后者检验对已有材料的理解，先提问，再根据回答核对证据 |
 | 创建工具、AI 功能或审查代码 | [agent-cli-design](agent-cli-design/SKILL.md)、[tap-adapter-author](tap-adapter-author/SKILL.md)、[typesafe-ai](typesafe-ai/SKILL.md)、[open-code-review](open-code-review/SKILL.md) | 分别面向 CLI、站点 adapter、类型化语义判断和 Git review |
 | 维护 skills 或 Markdown Wiki | [skill-creator](skill-creator/SKILL.md)、[sync-docs-index](sync-docs-index/SKILL.md)、[wiki-index-audit](wiki-index-audit/SKILL.md) | 创建/评测技能、同步文档入口、审计检索与页面边界 |
 | 查询个人阅读记录 | [weread-skills](weread-skills/SKILL.md) | 使用微信读书 API，需要 `WEREAD_API_KEY` |
-| 重述回复或核对需求理解 | [bro](bro/SKILL.md)、[in-your-own-words](in-your-own-words/SKILL.md) | 前者简化上一条回复；后者复述用户目标与问题，均用于显式调用 |
+| 看不懂回复或想核对需求理解 | [bro](bro/SKILL.md)、[speak-human](speak-human/SKILL.md)、[in-your-own-words](in-your-own-words/SKILL.md) | 用 /bro 简化上一条回复，说「我看不懂了」让 agent 找出你真正想问的问题，或显式调用 in-your-own-words 核对目标 |
 
 ## Skill Index
 
-以下索引覆盖当前目录中的 **28 个非隐藏 skill 目录**（2026-11-09 核对）；名称以技能文件的 `name` 为准。`.system/` 被 Git 忽略，插件另外提供的 skills 也不属于此清单。
+以下索引覆盖当前目录中的 **30 个非隐藏 skill 目录**（2026-11-22 核对）；名称以技能文件的 `name` 为准。`.system/` 被 Git 忽略，插件另外提供的 skills 也不属于此清单。
 
 | Skill | 目录 | 主要用途 | 常见触发 |
 |---|---|---|---|
 | `agent-cli-design` | [`agent-cli-design/`](agent-cli-design/SKILL.md) | 设计、审计、实现 agent 友好的 CLI | CLI 设计、Click/Cobra/Clap/argparse、MCP vs CLI |
 | `aihot` | [`aihot/`](aihot/SKILL.md) | 查询 AIHOT 中文 AI 资讯、热点、日报和话题 | AI 日报、AIHOT、模型排行、Codex 额度重置 |
 | `anthropic-weekly-blog` | [`anthropic-weekly-blog/`](anthropic-weekly-blog/skill.md) | 分析本周 Anthropic Engineering 博客 | Anthropic weekly blog、本周 Anthropic 工程博客 |
-| `archify` | [`archify/`](archify/SKILL.md) | 生成可交互、可导出的 HTML/SVG 技术图 | 系统架构、调用时序、数据流、状态机、Mermaid 美化 |
+| `archify` | [`archify/`](archify/SKILL.md) | 生成可交互、可导出的 HTML 图和单页讲解 | 系统架构、调用时序、数据模型、事件时间线、Mermaid、「做成一页」 |
 | `bro` | [`bro/`](bro/SKILL.md) | 用无术语的人话简短重述上一条消息 | 显式调用 /bro |
 | `claude-weekly-blog` | [`claude-weekly-blog/`](claude-weekly-blog/SKILL.md) | 分析本周 Claude 博客文章 | Claude blog this week、Claude 本周博客 |
+| `code-walkthrough` | [`code-walkthrough/`](code-walkthrough/SKILL.md) | 生成可离线查看、能双向定位源码的走读报告 | 执行路径、跨文件调用、分支变更、异常分支 |
 | `deep-research` | [`deep-research/`](deep-research/SKILL.md) | 多轮搜索、反思、证据交叉验证的深度研究 | research、调查、综合分析、带引用报告 |
 | `eli5` | [`eli5/`](eli5/SKILL.md) | 用大图和少量文字解释陌生概念 | /eli5 <主题>、用最简单的图解释 |
 | `github-repo-analyzer` | [`github-repo-analyzer/`](github-repo-analyzer/SKILL.md) | 分析 GitHub 仓库功能、技术栈和架构 | 给出 GitHub repo URL 并要求分析 |
@@ -53,11 +54,12 @@
 | `pdf` | [`pdf/`](pdf/SKILL.md) | PDF 提取、生成、合并、拆分、表单处理 | PDF 分析、填表、合并、拆分 |
 | `reddit-analyzer` | [`reddit-analyzer/`](reddit-analyzer/SKILL.md) | 筛选 Reddit 高质量技术帖子 | 分析 Reddit、AgentsOfAI 帖子 |
 | `skill-creator` | [`skill-creator/`](skill-creator/SKILL.md) | 创建、修改、优化、评测 skills | 创建 skill、优化 skill、skill eval |
+| `speak-human` | [`speak-human/`](speak-human/SKILL.md) | 结合上下文识别用户真正想问的问题 | 我看不懂了 |
 | `sync-docs-index` | [`sync-docs-index/`](sync-docs-index/SKILL.md) | 同步文档目录索引和摘要，整理单篇文章 | 更新索引、同步文档摘要、整理文章 |
 | `tap-adapter-author` | [`tap-adapter-author/`](tap-adapter-author/SKILL.md) | 为新站点或命令编写 TAP adapter | 写 TAP adapter、适配新网站 |
 | `typesafe-ai` | [`typesafe-ai/`](typesafe-ai/SKILL.md) | 用 TypeSafe/Jev 的类型化判断构建 AI 功能 | 语义路由、排序、抽取、验证、AI 功能设计 |
 | `understanding-grilling` | [`understanding-grilling/`](understanding-grilling/SKILL.md) | 基于证据检验对代码、方案、文章、论文或报告的理解 | 考我、理解答辩、检查我是否掌握 |
-| `web-tech-article-analyzer` | [`web-tech-article-analyzer/`](web-tech-article-analyzer/SKILL.md) | 用 7 层框架分析技术文章、URL、博客和帖子 | 分析技术文章、URL、博客、Reddit、X、WeChat |
+| `web-tech-article-analyzer` | [`web-tech-article-analyzer/`](web-tech-article-analyzer/SKILL.md) | 两遍阅读，分析单篇文章或讨论帖 | 单篇技术文章、Reddit、X、WeChat |
 | `weread-skills` | [`weread-skills/`](weread-skills/SKILL.md) | 查询微信读书书籍、书架、笔记、书评和阅读统计 | 微信读书、搜索书籍、我的书架、划线、阅读统计 |
 | `wiki-index-audit` | [`wiki-index-audit/`](wiki-index-audit/SKILL.md) | 审计 Wiki 检索入口、内容冗余和页面边界 | Wiki 健检、检索质量审计、减少重复、合并拆页 |
 
@@ -102,7 +104,7 @@
 
 ### anthropic-weekly-blog
 
-**用途：** 通过 TAP 获取本周 Anthropic Engineering 博客，逐篇调用 `web-tech-article-analyzer`，生成保留每篇完整分析的中文技术报告。
+**用途：** 通过 TAP 获取本周 Anthropic Engineering 博客及逐篇正文，生成保留每篇独立分析的中文技术报告。
 
 **适合场景：**
 
@@ -120,19 +122,22 @@ Anthropic weekly blog 有什么新文章？
 
 ### archify
 
-**用途：** 生成独立 HTML 技术图，内嵌 SVG，支持交互探索、深浅色主题、可选轨迹动画和多格式导出。
+**用途：** 生成独立 HTML 图和单页讲解。图支持交互探索、深浅色主题和多格式导出，默认播放动画，可在查看器切换为静态。
 
 **适合场景：**
 
 - 系统架构、基础设施、网络与安全拓扑。
 - 工作流、API 调用时序、数据管道和生命周期/状态机。
-- 将 Mermaid flowchart、sequenceDiagram 或 stateDiagram 美化为可浏览图形。
+- 数据表关系（ERD）、类关系、层级树、事件时间线和耗时瀑布图。
+- 将 Mermaid 流程图、时序图、状态图、ER 图或类图转成可浏览图形。
+- 把有明确结论和依据的解释、对比或排查结果做成单页 HTML，按需嵌入图、表格和步骤。
 
 **示例：**
 
 ```text
 根据这个仓库的实际代码画出请求生命周期。
 把这段 Mermaid 时序图转成可交互 HTML。
+把这个排查结论做成一页，画出请求时序。
 ```
 
 **注意：** 需要反映真实实现时先查仓库证据；支持 PNG/JPEG/WebP/SVG/WebM 导出。
@@ -169,6 +174,20 @@ Anthropic weekly blog 有什么新文章？
 Claude 本周博客有哪些？
 latest Claude posts
 ```
+
+### code-walkthrough
+
+从一个具体问题走读 Python、Java 或 TypeScript。报告是可离线打开的 HTML，图和实际源码可以双向定位。分析 Git 变更时可对照修改前后的源码与 diff。
+
+- 查看请求如何跨文件执行、在哪个条件分支改变状态或走到异常路径。
+- 核对一个提交或分支变更如何影响原有行为。
+
+```text
+走读这段 TypeScript 的请求重试流程，标出每次状态变化对应的源码。
+对照当前分支和 main，做一份交互 HTML，解释这次改动如何影响超时处理。
+```
+
+生成报告需要 Python 3.9+，读取提交还需要 Git。
 
 ### deep-research
 
@@ -290,7 +309,8 @@ HTML 源文件：`assets/handoff-agent-relay-infographic.html`
 - Load Mode 会先定位 handoff 文件，再读取 `## 0. Handoff Routing` 和 `Next Agent's First Action`。
 - handoff 文件自带 `How to read this handoff` 和 `Next Agent's First Action`。
 - 继续接力时保留事实和决策，只更新 routing、progress、pending tasks 和 next action。
-- 多个 handoff 文件存在时，只有最近修改文件能安全匹配用户意图才自动选择，否则询问文件路径。
+- 新建交接默认用 `YYMMDD-主题-handoff.md` 保存到当前目录，项目已有专门目录时沿用其约定。接力更新沿用原文件。
+- 恢复时也查找已有的 `.handoffs/`，优先选择主题匹配的文件。无法安全判断时询问文件路径。
 
 **示例：**
 
@@ -306,7 +326,7 @@ Save Mode:
 Load Mode:
 
 ```text
-从 260531-handoff.md 继续。
+从 260531-auth-refresh-handoff.md 继续。
 ```
 
 ### in-your-own-words
@@ -358,7 +378,7 @@ Load Mode:
 生成 2026-09-28 的 linux.do 快讯日报。
 ```
 
-**注意：** 只读取列表标题与可见元数据，不进入帖子详情页。判断层默认 `auto`：有 `TYPESAFE_API_KEY` 使用 Jev，否则使用本地 LLM；本地策略不调用外部模型 API。
+**注意：** 优先使用已登录的 Codex 内置浏览器读取分类列表 JSON，采集失败时依次尝试已登录 Chrome 的 Computer Use 和 Chrome DevTools MCP。采集范围限于列表标题与元数据。判断层默认 `auto`：有 `TYPESAFE_API_KEY` 使用 Jev，否则使用本地 LLM；本地策略不调用外部模型 API。
 
 ### linuxdo-opensource
 
@@ -465,6 +485,14 @@ OpenAI weekly articles 20260314
 优化这个 skill 的 description，让它更容易正确触发。
 ```
 
+### speak-human
+
+当你说「我看不懂了」，结合你前面问过的问题，找出你真正想弄清楚的是什么。
+
+```text
+我看不懂了。根据前面几轮，帮我找出我一直在问的核心问题。
+```
+
 ### sync-docs-index
 
 **用途：** 同步文档目录索引和摘要，或整理单篇文章。
@@ -546,19 +574,19 @@ OpenAI weekly articles 20260314
 
 ### web-tech-article-analyzer
 
-**用途：** 使用 7 层框架分析 Web 技术文章、URL、博客和帖子。
+**用途：** 对单篇 Web 文章或讨论帖做两遍阅读，按文章类型输出中文分析。
 
 **适合场景：**
 
 - 单篇技术文章深度分析。
-- 批量 RSS、Reddit、X/Twitter、WeChat、arxiv、GitHub、技术博客分析。
+- 分析一篇技术博客、论文、X/Twitter 或微信公众号文章，或一个 Reddit 讨论帖。
 - 中文输出，保留英文技术术语。
 
 **示例：**
 
 ```text
 分析这篇技术文章：https://example.com/article
-用 7 层框架拆解这组文章。
+帮我读一下这篇 X 文章：https://x.com/thedankoe/status/2077513202527773093
 ```
 
 ### weread-skills
