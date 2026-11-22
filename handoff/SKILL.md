@@ -60,17 +60,17 @@ If save mode, follow the Save Mode workflow below. If load mode, follow the Load
 
 ### Step 1: Determine File Location
 
-Generate filename: `./{YYMMDD}-handoff.md` (e.g., `./260314-handoff.md`)
-
-Use current directory unless user specifies otherwise.
+- If updating an existing handoff during a multi-agent relay, reuse that existing file path.
+- For a new handoff, generate filename: `./{YYMMDD}-{topic-slug}-handoff.md` (e.g., `./260314-auth-refresh-handoff.md`) using a short 2–4 word kebab-case topic slug so multiple tasks on the same day do not overwrite each other.
+- Use the current directory unless the user specifies otherwise (or the project already uses a dedicated directory such as `.handoffs/`). Avoid committing temporary handoff files to git unless the user explicitly wants them tracked.
 
 ### Step 2: Clarify Handoff Routing
 
 Before writing the handoff, determine these three fields:
 
-- **Source agent:** Which agent or system is creating or updating this handoff? Examples: `Codex`, `Claude Code`, `ChatGPT`, `current AI agent`.
-- **Target reader:** Which agent or system will consume this handoff? Examples: `Codex`, `Claude Code`, `next AI agent`.
-- **Execution type:** What should the target reader do? Examples: `implementation continuation`, `code review`, `debugging`, `architecture review`, `test coverage review`.
+- **Source agent:** Which agent or system is creating or updating this handoff? Examples: `Codex`, `Antigravity`, `Claude Code`, `ChatGPT`, `current AI agent`.
+- **Target reader:** Which agent or system will consume this handoff? Examples: `Codex`, `Antigravity`, `Claude Code`, `next AI agent`.
+- **Execution type:** What should the target reader do? Examples: `implementation continuation`, `code review`, `debugging`, `architecture review`, `test coverage review`, `research / analysis`, `writing / synthesis`.
 
 If `Target reader` or `Execution type` is not explicit and cannot be confidently inferred from the user's request or current context, ask one concise clarification question covering both fields before creating the file.
 
@@ -79,6 +79,7 @@ Do not ask for `Source agent`; infer it from the current runtime identity when p
 Do not ask when the answer is already clear. Examples:
 
 - User says "交给 Codex review" → source agent: current agent; target reader: `Codex`; execution type: `code review`
+- User says "交给 Antigravity 接着实现" → source agent: current agent; target reader: `Antigravity`; execution type: `implementation continuation`
 - User says "让 Claude Code 继续做" → source agent: current agent; target reader: `Claude Code`; execution type: `implementation continuation`
 - User says "保存进度，下一轮继续" → source agent: current agent; target reader: `next AI agent`; execution type: `implementation continuation`
 
@@ -94,7 +95,7 @@ Collect SPECIFIC, ACTIONABLE information:
 
 ### Step 4: Write Handoff Document
 
-Write to `./{YYMMDD}-handoff.md` using the structure below.
+Write to the chosen handoff file (default `./{YYMMDD}-{topic-slug}-handoff.md`) using the structure below. Tailor sections to the task type: omit inapplicable sections (e.g., `Git Status` or `Environment & Dependencies` for non-code research/writing tasks) instead of filling them with empty boilerplate.
 
 ### Step 5: Update Existing Handoff When Continuing a Relay
 
@@ -133,9 +134,9 @@ Ask one concise clarification question when:
 Default selection logic:
 
 1. Use the handoff file specified by the user when present and valid.
-2. Otherwise, check for `*-handoff.md` files in the current directory.
+2. Otherwise, check for `*-handoff.md` files in the current directory (and `.handoffs/` if present).
 3. If exactly one exists, use it.
-4. If multiple exist, select the most recently modified file only when it clearly matches the user's request or there is no conflicting task/date context.
+4. If multiple exist, prefer a file whose topic slug matches the user's request; otherwise select the most recently modified file only when there is no conflicting task/date context.
 5. If no safe selection can be made, ask for the handoff file path.
 
 ### Step 2: Read Routing First
@@ -153,7 +154,7 @@ If the current agent clearly does not match `Target reader`, tell the user befor
 
 ### Step 3: Restore Executable Context
 
-Read and internalize these sections before taking action:
+Read and internalize the applicable sections present in the handoff before taking action:
 
 - `## 1. Current Task Objective`
 - `## 2. Current Progress`
@@ -185,12 +186,17 @@ Start with `## 12. Next Agent's First Action` unless it is stale or unsafe.
 If it is stale or unsafe:
 
 - Explain the mismatch briefly.
-- Re-verify current state using `## 7. Recommended First Steps`.
+- Re-verify current state using `## 7. Recommended First Steps` (if present).
 - Continue with the highest-priority pending task that still applies.
 
 ---
 
 ## Handoff Document Structure
+
+**Section tailoring by task type:**
+- **Always keep:** `0. Handoff Routing`, `1. Current Task Objective`, `2. Current Progress`, `3. Critical Context`, `6. Pending Tasks`, and `12. Next Agent's First Action` (plus `5. Failed Approaches` whenever dead ends occurred).
+- **Code / engineering tasks:** Include `4. Key Findings`, `7. Recommended First Steps`, `8. Risks & Pitfalls`, `9. File Inventory`, `10. Git Status`, and `11. Environment & Dependencies` as applicable.
+- **Non-code tasks** (research, article analysis, design discussion, knowledge-base curation): Omit inapplicable code sections (`10. Git Status`, `11. Environment & Dependencies`, etc.) instead of writing empty filler; repurpose `9. File Inventory` as source links / reference files / output artifacts if helpful.
 
 ```markdown
 # AI Agent Handoff - {YYMMDD}
@@ -201,11 +207,11 @@ If it is stale or unsafe:
 
 ## 0. Handoff Routing
 
-**Source agent:** [Codex / Claude Code / ChatGPT / current AI agent / other agent or system]
+**Source agent:** [Codex / Antigravity / Claude Code / ChatGPT / current AI agent / other agent or system]
 
-**Target reader:** [Codex / Claude Code / next AI agent / other agent or system]
+**Target reader:** [Codex / Antigravity / Claude Code / next AI agent / other agent or system]
 
-**Execution type:** [implementation continuation / code review / debugging / architecture review / test coverage review / other]
+**Execution type:** [implementation continuation / code review / debugging / architecture review / test coverage review / research / analysis / writing / synthesis / other]
 
 **How to read this handoff:**
 1. Treat this file as the task entrypoint.
@@ -469,8 +475,8 @@ npm test path/to/test.spec.ts
 
 When starting a new session and the user asks to resume, continue, restore progress, or load a handoff, treat it as Load Mode:
 
-1. Check for `*-handoff.md` files in current directory
-2. If found, read the most recent one
+1. Check for `*-handoff.md` files in the current directory (and `.handoffs/` if present)
+2. If found, prefer the one matching the requested topic slug or, when unambiguous, the most recently modified one
 3. Display brief loaded-state summary to user:
 
 ```

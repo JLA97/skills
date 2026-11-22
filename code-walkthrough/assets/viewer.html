@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>%%TITLE%%</title>
+  <style>%%STYLE%%</style>
+</head>
+<body>
+  <main class="workspace">
+    <section class="pane source" aria-labelledby="project">
+      <header class="toolbar">
+        <h2 id="project"></h2>
+        <span id="revision" class="revision"></span>
+      </header>
+      <div class="source-body">
+        <nav id="files" class="files" aria-label="源码文件"></nav>
+        <div class="editor">
+          <div class="editor-toolbar">
+            <span id="file-location" class="file-location" aria-live="polite"></span>
+            <select id="version" aria-label="文件版本" hidden></select>
+            <button id="diff-toggle" type="button" aria-pressed="false" hidden>差异</button>
+          </div>
+          <div id="code" class="code-scroll" tabindex="0" role="region" aria-label="源码或改动内容"></div>
+        </div>
+      </div>
+    </section>
+    <section class="pane flow" aria-labelledby="title">
+      <header class="toolbar flow-toolbar">
+        <h1 id="title"></h1>
+        <select id="paths" aria-label="执行路径" hidden></select>
+      </header>
+      <div id="graph" class="graph-scroll" tabindex="0" role="region" aria-label="可交互的流程图" aria-describedby="question">
+        <div class="flow-result">
+          <p id="question" class="sr-only"></p>
+          <p id="summary"></p>
+          <p id="path-detail" hidden></p>
+        </div>
+        <div id="graph-content"></div>
+      </div>
+      <section id="step-detail" class="step-detail" aria-labelledby="step-title" hidden>
+        <div class="step-heading">
+          <h2 id="step-title"></h2>
+          <button id="close-step" type="button" aria-label="收起步骤详情">×</button>
+        </div>
+        <div id="line-choices" hidden>
+          <p id="line-choices-title">此行关联的步骤</p>
+          <div id="line-targets" class="step-links" role="group" aria-labelledby="line-choices-title"></div>
+        </div>
+        <p id="selection-detail" hidden></p>
+        <div id="references" class="step-links" role="group" aria-label="此步骤的源码位置" hidden></div>
+      </section>
+      <span id="selected-step" class="sr-only" aria-live="polite"></span>
+    </section>
+  </main>
+  <noscript>此报告使用本地 JavaScript 实现源码和流程图的联动。启用 JavaScript 后重新打开。</noscript>
+  <script id="walkthrough-data" type="application/json">%%DATA%%</script>
+  <script>%%SCRIPT%%</script>
+</body>
+</html>

@@ -14,8 +14,8 @@ Analyze Anthropic engineering blog posts published during the current week and c
 2. Calculate the current week range as Sunday 00:00 through today 23:59 in the user's active timezone.
 3. Parse each article `date` field in `Mon DD, YYYY` format, such as `Apr 23, 2026`.
 4. Filter strictly to articles with dates inside the current week range.
-5. If no matching articles exist, output `本周暂无新文章发布` and stop.
-6. Analyze each filtered article independently with the `web-tech-article-analyzer` skill, passing the article URL.
+5. If the list request fails, report the fetch failure. If it succeeds and no matching articles exist, output `本周暂无新文章发布` and stop.
+6. Fetch each matching article with `tap anthropic article --url <article-url>` and analyze its full text independently. For each failed fetch or empty body, list the article and its fetch status.
 7. Create `anthropic-weekly-YYYY-MM-DD.md` in the current working directory.
 
 ## Report Format
@@ -31,7 +31,7 @@ Use this structure:
 
 ## Article Title
 
-[Full independent analysis from web-tech-article-analyzer]
+[Independent analysis based on the full article, or its fetch status]
 
 ---
 ```
