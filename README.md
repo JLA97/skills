@@ -17,18 +17,16 @@
 | 查询 AI 新闻或技术博客 | [aihot](aihot/SKILL.md)、[Anthropic 周报](anthropic-weekly-blog/skill.md)、[Claude 周报](claude-weekly-blog/SKILL.md)、[OpenAI 周报](openai-weekly-blog/SKILL.md) | AIHOT 查实时资讯；周报分别按各技能的站点、时区与周范围过滤 |
 | 浏览 linux.do 快讯或开源项目 | [linuxdo-newsflash](linuxdo-newsflash/SKILL.md)、[linuxdo-opensource](linuxdo-opensource/SKILL.md) | 前者只读快讯标题；后者筛项目并维护展示账本 |
 | 分析文章、仓库或研究问题 | [web-tech-article-analyzer](web-tech-article-analyzer/SKILL.md)、[github-repo-analyzer](github-repo-analyzer/SKILL.md)、[deep-research](deep-research/SKILL.md)、[reddit-analyzer](reddit-analyzer/SKILL.md) | 分别面向文章、代码仓库、多来源研究和社区筛选 |
-| 看懂概念、流程或代码 | [archify](archify/SKILL.md)、[eli5](eli5/SKILL.md)、[code-walkthrough](code-walkthrough/SKILL.md) | 用交互图或单页讲解关系，用大图做零基础解释，或沿源码核对执行路径和变更 |
+| 看懂概念、流程或代码 | [archify](archify/SKILL.md)、[code-walkthrough](code-walkthrough/SKILL.md) | 用交互图或单页讲解关系，或沿源码核对执行路径和变更 |
 | 排版文档或处理 PDF | [kami](kami/SKILL.md)、[pdf](pdf/SKILL.md) | 前者负责视觉排版；后者负责 PDF 内容与文件操作 |
-| 澄清任务或保存、恢复进度 | [goal-ready-coach](goal-ready-coach/SKILL.md)、[handoff](handoff/SKILL.md) | 前者通过追问收敛 Goal Contract；后者保存或加载执行上下文 |
 | 压力测试方案或检验对材料的理解 | [grilling](grilling/SKILL.md)、[understanding-grilling](understanding-grilling/SKILL.md) | 前者帮助形成和确认决策，每题给出建议。后者检验对已有材料的理解，先提问，再根据回答核对证据 |
-| 创建工具、AI 功能或审查代码 | [agent-cli-design](agent-cli-design/SKILL.md)、[tap-adapter-author](tap-adapter-author/SKILL.md)、[typesafe-ai](typesafe-ai/SKILL.md)、[open-code-review](open-code-review/SKILL.md) | 分别面向 CLI、站点 adapter、类型化语义判断和 Git review |
+| 创建工具或 AI 功能 | [agent-cli-design](agent-cli-design/SKILL.md)、[tap-adapter-author](tap-adapter-author/SKILL.md)、[typesafe-ai](typesafe-ai/SKILL.md) | 分别面向 CLI、站点 adapter 和类型化语义判断 |
 | 维护 skills 或 Markdown Wiki | [skill-creator](skill-creator/SKILL.md)、[sync-docs-index](sync-docs-index/SKILL.md)、[wiki-index-audit](wiki-index-audit/SKILL.md) | 创建/评测技能、同步文档入口、审计检索与页面边界 |
-| 查询个人阅读记录 | [weread-skills](weread-skills/SKILL.md) | 使用微信读书 API，需要 `WEREAD_API_KEY` |
-| 看不懂回复或想核对需求理解 | [bro](bro/SKILL.md)、[speak-human](speak-human/SKILL.md)、[in-your-own-words](in-your-own-words/SKILL.md) | 用 /bro 简化上一条回复，说「我看不懂了」让 agent 找出你真正想问的问题，或显式调用 in-your-own-words 核对目标 |
+| 看不懂回复或想核对需求理解 | [bro](bro/SKILL.md)、[in-your-own-words](in-your-own-words/SKILL.md) | 用 /bro 简化上一条回复，或显式调用 in-your-own-words 核对目标 |
 
 ## Skill Index
 
-以下索引覆盖当前目录中的 **30 个非隐藏 skill 目录**（2026-11-22 核对）；名称以技能文件的 `name` 为准。`.system/` 被 Git 忽略，插件另外提供的 skills 也不属于此清单。
+以下索引覆盖当前目录中的 **24 个非隐藏 skill 目录**（2026-11-28 核对）；名称以技能文件的 `name` 为准。`.system/` 被 Git 忽略，插件另外提供的 skills 也不属于此清单。
 
 | Skill | 目录 | 主要用途 | 常见触发 |
 |---|---|---|---|
@@ -40,27 +38,21 @@
 | `claude-weekly-blog` | [`claude-weekly-blog/`](claude-weekly-blog/SKILL.md) | 分析本周 Claude 博客文章 | Claude blog this week、Claude 本周博客 |
 | `code-walkthrough` | [`code-walkthrough/`](code-walkthrough/SKILL.md) | 生成可离线查看、能双向定位源码的走读报告 | 执行路径、跨文件调用、分支变更、异常分支 |
 | `deep-research` | [`deep-research/`](deep-research/SKILL.md) | 多轮搜索、反思、证据交叉验证的深度研究 | research、调查、综合分析、带引用报告 |
-| `eli5` | [`eli5/`](eli5/SKILL.md) | 用大图和少量文字解释陌生概念 | /eli5 <主题>、用最简单的图解释 |
 | `github-repo-analyzer` | [`github-repo-analyzer/`](github-repo-analyzer/SKILL.md) | 分析 GitHub 仓库功能、技术栈和架构 | 给出 GitHub repo URL 并要求分析 |
-| `goal-ready-coach` | [`goal-ready-coach/`](goal-ready-coach/SKILL.md) | 把模糊任务收敛为 Goal Contract，确认后落盘 | Goal Ready、转成 Goal、创建 Goal 前先澄清、小步快跑 |
 | `grilling` | [`grilling/`](grilling/SKILL.md) | 对计划、决策或想法逐轮追问，检验假设与设计取舍 | grilling、grill、方案压力测试 |
-| `handoff` | [`handoff/`](handoff/SKILL.md) | 保存或加载 agent-to-agent 技术交接文件 | 保存进度、恢复进度、继续上次、load handoff、checkpoint |
 | `in-your-own-words` | [`in-your-own-words/`](in-your-own-words/SKILL.md) | 重述用户目标与待解决的问题，核对需求理解 | 显式调用 /in-your-own-words |
 | `kami` | [`kami/`](kami/SKILL.md) | 排版专业文档、幻灯片和产品落地页 | PDF 排版、简历、一页纸、PPT、Marp、landing page |
 | `linuxdo-newsflash` | [`linuxdo-newsflash/`](linuxdo-newsflash/SKILL.md) | 只读 linux.do 前沿快讯列表，生成标题级日报 | linux.do 快讯、前沿快讯、linuxdo-newsflash |
 | `linuxdo-opensource` | [`linuxdo-opensource/`](linuxdo-opensource/SKILL.md) | 筛选 linux.do 开源推广项目 Top 20，记录已展示项目 | 开源推广、linux.do 开源项目、linuxdo-opensource |
-| `open-code-review` | [`open-code-review/`](open-code-review/SKILL.md) | 使用 ocr CLI 审查 Git 变更，按请求修复 | 代码审查、PR review、暂存区/工作区 review、分支对比 |
 | `openai-weekly-blog` | [`openai-weekly-blog/`](openai-weekly-blog/SKILL.md) | 分析 OpenAI 本周 Research/Engineering 博客 | OpenAI blog this week、OpenAI 本周博客 |
 | `pdf` | [`pdf/`](pdf/SKILL.md) | PDF 提取、生成、合并、拆分、表单处理 | PDF 分析、填表、合并、拆分 |
 | `reddit-analyzer` | [`reddit-analyzer/`](reddit-analyzer/SKILL.md) | 筛选 Reddit 高质量技术帖子 | 分析 Reddit、AgentsOfAI 帖子 |
 | `skill-creator` | [`skill-creator/`](skill-creator/SKILL.md) | 创建、修改、优化、评测 skills | 创建 skill、优化 skill、skill eval |
-| `speak-human` | [`speak-human/`](speak-human/SKILL.md) | 结合上下文识别用户真正想问的问题 | 我看不懂了 |
 | `sync-docs-index` | [`sync-docs-index/`](sync-docs-index/SKILL.md) | 同步文档目录索引和摘要，整理单篇文章 | 更新索引、同步文档摘要、整理文章 |
 | `tap-adapter-author` | [`tap-adapter-author/`](tap-adapter-author/SKILL.md) | 为新站点或命令编写 TAP adapter | 写 TAP adapter、适配新网站 |
 | `typesafe-ai` | [`typesafe-ai/`](typesafe-ai/SKILL.md) | 用 TypeSafe/Jev 的类型化判断构建 AI 功能 | 语义路由、排序、抽取、验证、AI 功能设计 |
 | `understanding-grilling` | [`understanding-grilling/`](understanding-grilling/SKILL.md) | 基于证据检验对代码、方案、文章、论文或报告的理解 | 考我、理解答辩、检查我是否掌握 |
 | `web-tech-article-analyzer` | [`web-tech-article-analyzer/`](web-tech-article-analyzer/SKILL.md) | 两遍阅读，分析单篇文章或讨论帖 | 单篇技术文章、Reddit、X、WeChat |
-| `weread-skills` | [`weread-skills/`](weread-skills/SKILL.md) | 查询微信读书书籍、书架、笔记、书评和阅读统计 | 微信读书、搜索书籍、我的书架、划线、阅读统计 |
 | `wiki-index-audit` | [`wiki-index-audit/`](wiki-index-audit/SKILL.md) | 审计 Wiki 检索入口、内容冗余和页面边界 | Wiki 健检、检索质量审计、减少重复、合并拆页 |
 
 ## Skills
@@ -205,22 +197,6 @@ latest Claude posts
 调查这个技术方向的主要方案、争议和最新进展。
 ```
 
-### eli5
-
-**用途：** 像面对完全不了解主题的人一样解释概念，用大图和少量文字生成 HTML 图解。
-
-**适合场景：**
-
-- 零基础理解陌生概念。
-- 需要非常简单的图片解释，而不是术语密集的文章。
-
-**示例：**
-
-```text
-/eli5 TCP 三次握手
-用最简单的图解释什么是缓存。
-```
-
 ### github-repo-analyzer
 
 **用途：** 分析 GitHub 仓库的功能、技术栈、架构和亮点。
@@ -236,32 +212,6 @@ latest Claude posts
 分析这个 GitHub 仓库：https://github.com/example/project
 总结这个 repo 的技术栈和核心功能。
 ```
-
-### goal-ready-coach
-
-**用途：** 把尚不明确、需要小步推进的任务收敛为一个可交给 Agent 自主执行并客观验收的 Goal Contract，并在使用者显式确认后输出最终契约、落盘存档。
-
-它维护一份 Readiness Ledger，从已有对话和安全、只读的调查中提取信息，不为 Agent 能自行查证的事实打扰用户。每轮只推进一个影响最大的阻塞项，按 `结果 → 验收 → 范围 → 决策权 → 上下文 → 停止条件` 的优先级排序。六项门槛全部 `READY` 才进入 `GOAL READY`，再输出自包含的 Goal Contract，等待使用者明确确认后将最终契约存入当前工作目录的 `goal-contracts/`。
-
-![双队列 AI 任务工作流](assets/dual-queue-goal-workflow.svg)
-
-上图说明：探索队列在 `goal-ready-coach` 驱动下逐项消除不确定性，通过 Readiness Gate 后转入 Goal 交付队列；两个队列的并行度都由人的容量（判定容量、验收容量）决定。SVG 源文件：`assets/dual-queue-goal-workflow.svg`
-
-**适合场景：**
-
-- 需求还没想清楚、想把任务问清楚再开始。
-- 模糊输入（如"优化一下""做得更好"）需要收敛为可验收目标。
-- 创建 Goal 前需要先把剩余不确定性压到 Agent 授权范围内。
-
-**示例：**
-
-```text
-把这个需求转成 Goal。
-任务还没想清楚，帮我用小步快跑问清楚。
-优化一下后台查询性能，帮我变成 Goal。
-```
-
-**注意：** 澄清期间只做只读调查和无副作用验证，不会提前实现 Goal。确认契约后只负责输出与落盘，不调用 Goal 管理工具；创建或执行 Goal 时可直接引用契约文件。
 
 ### grilling
 
@@ -281,53 +231,9 @@ latest Claude posts
 
 **关键机制：** 每轮集中询问前置决策已明确的问题，并给出推荐答案，优先确认会改变方案方向的决策，尤其是 Agent 代替用户作出的假设。收到回答后再展开依赖这些答案的后续问题。环境事实由 Agent 调查，设计决策由用户作出。
 
-**选择边界：** `goal-ready-coach` 将模糊需求收敛为可执行的 Goal Contract；本技能检验方案与决策；`understanding-grilling` 检验对已有材料的理解，等用户回答后再核对证据。
+**选择边界：** 本技能检验方案与决策；`understanding-grilling` 检验对已有材料的理解，等用户回答后再核对证据。
 
 **注意：** 用户确认已经达成共同理解前，不据此执行方案。
-
-### handoff
-
-**用途：** 保存或加载给 AI agent 使用的技术交接文件，让 agent 之间通过文件接力。
-
-`handoff` skill 用于让 source agent 和 target agent 通过文件持续接力，而不是让用户做人肉中间层。它现在有两个模式：Save Mode 用于创建或更新 handoff，Load Mode 用于读取已有 handoff 并继续执行。
-
-![Handoff Agent Relay](assets/handoff-agent-relay-infographic.png)
-
-HTML 源文件：`assets/handoff-agent-relay-infographic.html`
-
-**适合场景：**
-
-- 保存进度、暂停、切换任务、上下文接近上限。
-- 读取已有 handoff、恢复进度、继续上次任务。
-- 让 Claude Code 和 Codex 等不同 agent 异步协作。
-- 将 review findings、实现状态、失败尝试、验证命令沉淀为可执行上下文。
-
-**关键机制：**
-
-- 先判断是 `Save Mode` 还是 `Load Mode`；只有用户意图模糊时才询问。
-- Save Mode 会明确 `Source agent`、`Target reader` 和 `Execution type`。
-- Load Mode 会先定位 handoff 文件，再读取 `## 0. Handoff Routing` 和 `Next Agent's First Action`。
-- handoff 文件自带 `How to read this handoff` 和 `Next Agent's First Action`。
-- 继续接力时保留事实和决策，只更新 routing、progress、pending tasks 和 next action。
-- 新建交接默认用 `YYMMDD-主题-handoff.md` 保存到当前目录，项目已有专门目录时沿用其约定。接力更新沿用原文件。
-- 恢复时也查找已有的 `.handoffs/`，优先选择主题匹配的文件。无法安全判断时询问文件路径。
-
-**示例：**
-
-Save Mode:
-
-```text
-请生成 handoff。
-目标读者：Codex
-执行类型：code review
-重点 review 当前 diff 的 bug、回归风险和缺失测试。
-```
-
-Load Mode:
-
-```text
-从 260531-auth-refresh-handoff.md 继续。
-```
 
 ### in-your-own-words
 
@@ -341,7 +247,7 @@ Load Mode:
 /in-your-own-words
 ```
 
-**选择边界：** `bro` 简化上一条回复；本技能复述用户意图；需要通过持续追问把任务推进到可执行契约时，使用 `goal-ready-coach`。
+**选择边界：** `bro` 简化上一条回复；本技能复述用户意图。
 
 ### kami
 
@@ -398,25 +304,6 @@ Load Mode:
 ```
 
 **注意：** 判断层支持 Jev/本地 LLM 双策略。展示账本由脚本安全追加到 `~/.codex/automations/linux-do-open-source/memory.md`，不是纯只读操作。
-
-### open-code-review
-
-**用途：** 使用 alibaba/open-code-review 的 `ocr` CLI 审查 Git 变更，输出行级 review 意见。
-
-**适合场景：**
-
-- 审查暂存区、工作区、指定提交、PR 或分支差异。
-- 按规则检查 bug、安全、性能和代码质量问题。
-- 用户要求时，基于 review 结果应用修复。
-
-**示例：**
-
-```text
-review 当前未提交改动，重点找 bug 和回归风险。
-对比这两个分支，审查代码质量。
-```
-
-**注意：** 需先安装 `ocr`（如 `npm install -g @alibaba-group/open-code-review`）并配置受支持的 LLM provider；修复不是默认行为。
 
 ### openai-weekly-blog
 
@@ -483,14 +370,6 @@ OpenAI weekly articles 20260314
 ```text
 帮我创建一个用于分析技术播客的 skill。
 优化这个 skill 的 description，让它更容易正确触发。
-```
-
-### speak-human
-
-当你说「我看不懂了」，结合你前面问过的问题，找出你真正想弄清楚的是什么。
-
-```text
-我看不懂了。根据前面几轮，帮我找出我一直在问的核心问题。
 ```
 
 ### sync-docs-index
@@ -589,26 +468,6 @@ OpenAI weekly articles 20260314
 帮我读一下这篇 X 文章：https://x.com/thedankoe/status/2077513202527773093
 ```
 
-### weread-skills
-
-**用途：** 通过微信读书 Agent API Gateway 查询书籍、个人书架、笔记划线、书评、阅读统计和推荐。
-
-**适合场景：**
-
-- 搜索书籍，查看详情、目录与阅读进度。
-- 查看个人笔记、热门划线和公开点评。
-- 了解阅读时长与偏好，发现推荐好书。
-
-**示例：**
-
-```text
-看看我的微信读书书架。
-导出我在《三体》里的划线。
-我这个月读了多久？
-```
-
-**注意：** 需要环境变量 `WEREAD_API_KEY`。调用前先读对应能力文档，每个请求上报 `skill_version`；遇到升级提示必须先暂停操作并完成升级。
-
 ### wiki-index-audit
 
 **用途：** 审计 Markdown Wiki 的检索入口、内容冗余和页面边界，连着检查 README 路由、`关键认知索引.md` 和专题正文。
@@ -644,10 +503,6 @@ OpenAI weekly articles 20260314
 ```text
 .
 ├── README.md
-├── assets/
-│   ├── dual-queue-goal-workflow.svg
-│   ├── handoff-agent-relay-infographic.html
-│   └── handoff-agent-relay-infographic.png
 ├── <skill-name>/
 │   ├── SKILL.md              # 技能入口；anthropic-weekly-blog 在 Git 中为 skill.md
 │   ├── scripts/              # 可选：执行脚本
