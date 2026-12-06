@@ -16,17 +16,18 @@
 |---|---|---|
 | 查询 AI 新闻或技术博客 | [aihot](aihot/SKILL.md)、[Anthropic 周报](anthropic-weekly-blog/skill.md)、[Claude 周报](claude-weekly-blog/SKILL.md)、[OpenAI 周报](openai-weekly-blog/SKILL.md) | AIHOT 查实时资讯；周报分别按各技能的站点、时区与周范围过滤 |
 | 浏览 linux.do 快讯或开源项目 | [linuxdo-newsflash](linuxdo-newsflash/SKILL.md)、[linuxdo-opensource](linuxdo-opensource/SKILL.md) | 前者只读快讯标题；后者筛项目并维护展示账本 |
-| 分析文章、仓库或研究问题 | [web-tech-article-analyzer](web-tech-article-analyzer/SKILL.md)、[github-repo-analyzer](github-repo-analyzer/SKILL.md)、[deep-research](deep-research/SKILL.md)、[reddit-analyzer](reddit-analyzer/SKILL.md) | 分别面向文章、代码仓库、多来源研究和社区筛选 |
+| 分析文章或研究问题 | [web-tech-article-analyzer](web-tech-article-analyzer/SKILL.md)、[deep-research](deep-research/SKILL.md)、[reddit-analyzer](reddit-analyzer/SKILL.md) | 分别面向文章、多来源研究和社区筛选 |
 | 看懂概念、流程或代码 | [archify](archify/SKILL.md)、[code-walkthrough](code-walkthrough/SKILL.md) | 用交互图或单页讲解关系，或沿源码核对执行路径和变更 |
 | 排版文档或处理 PDF | [kami](kami/SKILL.md)、[pdf](pdf/SKILL.md) | 前者负责视觉排版；后者负责 PDF 内容与文件操作 |
 | 压力测试方案或检验对材料的理解 | [grilling](grilling/SKILL.md)、[understanding-grilling](understanding-grilling/SKILL.md) | 前者帮助形成和确认决策，每题给出建议。后者检验对已有材料的理解，先提问，再根据回答核对证据 |
 | 创建工具或 AI 功能 | [agent-cli-design](agent-cli-design/SKILL.md)、[tap-adapter-author](tap-adapter-author/SKILL.md)、[typesafe-ai](typesafe-ai/SKILL.md) | 分别面向 CLI、站点 adapter 和类型化语义判断 |
+| 查找和整理 Quiet 笔记 | [quiet-md](quiet-md/SKILL.md) | 通过 `quiet` 搜索文档、整理待办、查询数据库与编辑画板 |
 | 维护 skills 或 Markdown Wiki | [skill-creator](skill-creator/SKILL.md)、[sync-docs-index](sync-docs-index/SKILL.md)、[wiki-index-audit](wiki-index-audit/SKILL.md) | 创建/评测技能、同步文档入口、审计检索与页面边界 |
 | 看不懂回复或想核对需求理解 | [bro](bro/SKILL.md)、[in-your-own-words](in-your-own-words/SKILL.md) | 用 /bro 简化上一条回复，或显式调用 in-your-own-words 核对目标 |
 
 ## Skill Index
 
-以下索引覆盖当前目录中的 **24 个非隐藏 skill 目录**（2026-11-28 核对）；名称以技能文件的 `name` 为准。`.system/` 被 Git 忽略，插件另外提供的 skills 也不属于此清单。
+以下索引覆盖当前目录中的 **24 个非隐藏 skill 目录**（2026-12-06 核对）；名称以技能文件的 `name` 为准。`.system/` 被 Git 忽略，插件另外提供的 skills 也不属于此清单。
 
 | Skill | 目录 | 主要用途 | 常见触发 |
 |---|---|---|---|
@@ -38,7 +39,6 @@
 | `claude-weekly-blog` | [`claude-weekly-blog/`](claude-weekly-blog/SKILL.md) | 分析本周 Claude 博客文章 | Claude blog this week、Claude 本周博客 |
 | `code-walkthrough` | [`code-walkthrough/`](code-walkthrough/SKILL.md) | 生成可离线查看、能双向定位源码的走读报告 | 执行路径、跨文件调用、分支变更、异常分支 |
 | `deep-research` | [`deep-research/`](deep-research/SKILL.md) | 多轮搜索、反思、证据交叉验证的深度研究 | research、调查、综合分析、带引用报告 |
-| `github-repo-analyzer` | [`github-repo-analyzer/`](github-repo-analyzer/SKILL.md) | 分析 GitHub 仓库功能、技术栈和架构 | 给出 GitHub repo URL 并要求分析 |
 | `grilling` | [`grilling/`](grilling/SKILL.md) | 对计划、决策或想法逐轮追问，检验假设与设计取舍 | grilling、grill、方案压力测试 |
 | `in-your-own-words` | [`in-your-own-words/`](in-your-own-words/SKILL.md) | 重述用户目标与待解决的问题，核对需求理解 | 显式调用 /in-your-own-words |
 | `kami` | [`kami/`](kami/SKILL.md) | 排版专业文档、幻灯片和产品落地页 | PDF 排版、简历、一页纸、PPT、Marp、landing page |
@@ -46,6 +46,7 @@
 | `linuxdo-opensource` | [`linuxdo-opensource/`](linuxdo-opensource/SKILL.md) | 筛选 linux.do 开源推广项目 Top 20，记录已展示项目 | 开源推广、linux.do 开源项目、linuxdo-opensource |
 | `openai-weekly-blog` | [`openai-weekly-blog/`](openai-weekly-blog/SKILL.md) | 分析 OpenAI 本周 Research/Engineering 博客 | OpenAI blog this week、OpenAI 本周博客 |
 | `pdf` | [`pdf/`](pdf/SKILL.md) | PDF 提取、生成、合并、拆分、表单处理 | PDF 分析、填表、合并、拆分 |
+| `quiet-md` | [`quiet-md/`](quiet-md/SKILL.md) | 通过 Quiet CLI 搜索和整理笔记、文档、画板和数据库 | Quiet、笔记库、待办、数据库 |
 | `reddit-analyzer` | [`reddit-analyzer/`](reddit-analyzer/SKILL.md) | 筛选 Reddit 高质量技术帖子 | 分析 Reddit、AgentsOfAI 帖子 |
 | `skill-creator` | [`skill-creator/`](skill-creator/SKILL.md) | 创建、修改、优化、评测 skills | 创建 skill、优化 skill、skill eval |
 | `sync-docs-index` | [`sync-docs-index/`](sync-docs-index/SKILL.md) | 同步文档目录索引和摘要，整理单篇文章 | 更新索引、同步文档摘要、整理文章 |
@@ -197,22 +198,6 @@ latest Claude posts
 调查这个技术方向的主要方案、争议和最新进展。
 ```
 
-### github-repo-analyzer
-
-**用途：** 分析 GitHub 仓库的功能、技术栈、架构和亮点。
-
-**适合场景：**
-
-- 用户提供 GitHub 仓库 URL 并要求理解项目。
-- 需要从 README、仓库元数据、官方文档综合生成中文报告。
-
-**示例：**
-
-```text
-分析这个 GitHub 仓库：https://github.com/example/project
-总结这个 repo 的技术栈和核心功能。
-```
-
 ### grilling
 
 **用途：** 对计划、决策或想法进行多轮追问，按设计决策的依赖关系检查前提、取舍与隐含假设，直到双方达成共同理解。
@@ -338,6 +323,21 @@ OpenAI weekly articles 20260314
 帮我填写这个 PDF 表单。
 把这些 PDF 合并成一个文件。
 ```
+
+### quiet-md
+
+**用途**
+
+通过 `quiet` 查找和整理 Quiet 当前打开的笔记库，处理文档、Markdown 笔记、画板和数据库。
+
+**示例**
+
+```text
+在我的 Quiet 笔记库里找上周的会议纪要，列出未完成的待办。
+用 Quiet 查一下书单数据库里正在读的书。
+```
+
+运行 `quiet version` 检查 CLI。缺少命令时，从 Quiet 的设置中安装命令行工具。编辑笔记库前先读目标内容，通过 `quiet` 写入，并使用读取时的版本号防止覆盖用户刚做的修改。
 
 ### reddit-analyzer
 
